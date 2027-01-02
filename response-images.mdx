@@ -1,63 +1,32 @@
 ---
 title: "Discord response images"
-description: "Add approved images that Suppio can attach to Discord support replies."
+description: "Include screenshots and diagrams from your documentation in Discord replies."
 ---
 
-Response images let a Discord agent attach an approved screenshot, diagram, or other visual when its description matches the support question.
+Suppio can include one relevant screenshot or diagram in a Discord reply. For example, when a customer asks where to change a notification setting, Suppio can show the screenshot from that step in your guide.
 
 <Note>
-  Response images are available on Plus, Pro, and Enterprise plans and apply to Discord replies.
+  Response images are off by default and available on Plus, Pro, and Enterprise.
 </Note>
 
-## Add an image
+## Turn on response images
 
-<Steps>
-  <Step title="Open Images">
-    Open a Discord-connected agent and select **Images** in the agent navigation.
-  </Step>
-  <Step title="Add a source">
-    Upload a PNG, JPEG, or WebP file, or paste a direct HTTPS image URL.
-  </Step>
-  <Step title="Name the image">
-    Add a unique title that your team can recognize.
-  </Step>
-  <Step title="Describe when to use it">
-    Write a precise description, such as `Attach when explaining where to find the API key in Deploy > API.`
-  </Step>
-  <Step title="Save changes">
-    Keep the image enabled and save. You can also disable all response images without deleting them.
-  </Step>
-</Steps>
+1. Open a Discord-connected agent and go to **Context**.
+2. Import your public website, Mintlify docs, or GitBook docs.
+3. Open **Images** and turn on **Include images in replies**. The setting saves automatically.
 
-## Limits
+You can turn the setting off at any time. You don't need to upload or label images separately. Images you previously added by hand are no longer used.
 
-- Up to 25 response images per Discord-connected agent.
-- Uploaded files must be PNG, JPEG, or WebP and no larger than 2 MB.
-- Titles can contain up to 80 characters.
-- Descriptions can contain up to 500 characters.
-- Direct URLs must be valid HTTPS image URLs.
-- Titles and URLs must be unique.
+## How Suppio chooses an image
 
-## Write useful descriptions
+Suppio looks at the image descriptions and nearby instructions in the sections it finds for the customer's question. It checks the selected image before storing a copy and including it in a reply. If there’s no clear match or an image fails a check, Suppio answers with text alone.
 
-Suppio selects an image from its title and description. Describe the exact situation and what the image shows. Avoid vague descriptions such as `useful screenshot`.
+Only connect sources with images you want to share with customers. To help Suppio choose accurately, place screenshots next to the steps they explain and write descriptive alt text in your docs.
 
-```text
-Title: Create an API key
-Description: Attach when a user asks where to create an Agent API key. Shows
-the Generate API Key button on the agent's API deployment page.
-```
+## If a screenshot is missing
 
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="An image is never attached">
-    Confirm response images are enabled, the individual image is enabled, and its description clearly matches the question.
-  </Accordion>
-  <Accordion title="A URL is invalid">
-    Use a direct public HTTPS image URL that loads the image itself, not a webpage containing the image.
-  </Accordion>
-  <Accordion title="An upload is rejected">
-    Convert it to PNG, JPEG, or WebP and keep the file at or below 2 MB. GIF and SVG uploads are not supported here.
-  </Accordion>
-</AccordionGroup>
+- Refresh or reimport older website sources so Suppio can find the image links.
+- If a combined docs export has no image links, Suppio checks up to six linked pages on the same site. You can import a specific article with **Website upload** if that article was missed.
+- Check that the image is in the page itself. Some sites load images only after a visitor interacts with the page.
+- Use a public HTTPS image in PNG, JPEG, or WebP format, up to 2 MB and 4,096 pixels on each side.
+- Ask about the specific step the screenshot illustrates. A general question may only need a text answer.
